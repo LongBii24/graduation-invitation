@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Graduation Invitation</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#020617;
+      color:white;
+      overflow-x:hidden;
+      min-height:100vh;
+      position:relative;
+    }
+
+    canvas{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      z-index:0;
+    }
+
+    .wrapper{
+      position:relative;
+      z-index:2;
+      width:100%;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px 16px;
+    }
+
+    .card{
+      width:100%;
+      max-width:700px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      backdrop-filter:blur(14px);
+      border-radius:28px;
+      padding:40px;
+      text-align:center;
+      box-shadow:0 0 40px rgba(56,189,248,0.15);
+      animation:fadeIn 1s ease;
+    }
+
+    .avatar{
+      width:160px;
+      height:160px;
+      border-radius:50%;
+      object-fit:cover;
+      margin-bottom:24px;
+      border:4px solid rgba(255,255,255,0.15);
+      animation:floating 4s ease-in-out infinite;
+      box-shadow:0 0 30px rgba(56,189,248,0.4);
+    }
+
+    h1{
+      font-size:42px;
+      margin-bottom:20px;
+      color:#67e8f9;
+    }
+
+    .guest{
+      color:#facc15;
+      font-weight:bold;
+    }
+
+    p{
+      line-height:1.8;
+      color:#cbd5e1;
+      margin-bottom:14px;
+      font-size:17px;
+    }
+
+    .typing{
+      color:#38bdf8;
+      margin-bottom:24px;
+      font-size:15px;
+      letter-spacing:2px;
+    }
+
+    .info{
+      margin-top:24px;
+      padding:20px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+    }
+
+    .celebrate-btn{
+      margin-top:30px;
+      border:none;
+      padding:16px 30px;
+      border-radius:18px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      color:white;
+      background:linear-gradient(135deg,#06b6d4,#8b5cf6);
+      transition:0.3s;
+      box-shadow:0 0 25px rgba(139,92,246,0.35);
+    }
+
+    .celebrate-btn:hover{
+      transform:translateY(-4px) scale(1.03);
+    }
+
+    .footer{
+      margin-top:28px;
+      color:#64748b;
+      font-size:14px;
+    }
+
+    .particle{
+      position:fixed;
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      pointer-events:none;
+      z-index:9999;
+      animation:explode 1200ms ease-out forwards;
+    }
+
+    @keyframes explode{
+      from{
+        opacity:1;
+        transform:translate(0,0) scale(1);
+      }
+
+      to{
+        opacity:0;
+        transform:translate(var(--x),var(--y)) scale(0);
+      }
+    }
+
+    @keyframes floating{
+      0%{
+        transform:translateY(0);
+      }
+
+      50%{
+        transform:translateY(-12px);
+      }
+
+      100%{
+        transform:translateY(0);
+      }
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:768px){
+
+      .card{
+        padding:28px 20px;
+      }
+
+      .avatar{
+        width:120px;
+        height:120px;
+      }
+
+      h1{
+        font-size:30px;
+      }
+
+      p{
+        font-size:15px;
+      }
+
+      .typing{
+        font-size:13px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <canvas id="matrix"></canvas>
+
+  <div class="wrapper">
+
+    <div class="card">
+
+      <img src="avatar.jpg" class="avatar">
+
+      <h1>Graduation Invitation 🎓</h1>
+
+      <div class="typing">
+        SOFTWARE ENGINEER SUCCESSFULLY INITIALIZED
+      </div>
+
+      <p>
+        Xin chào <span class="guest" id="guestName">Bạn</span>,
+      </p>
+
+      <p>
+        Sau 4 năm compile và debug, dự án 'Đại học' của tôi đã sẵn sàng để deploy.
+        Mảnh ghép quan trọng nhất để hoàn thiện bo mạch này chính là sự hiện diện của bạn
+      </p>
+
+      <p>
+        Mình rất mong bạn sẽ đến tham dự buổi lễ tốt nghiệp
+        và lưu lại khoảnh khắc đặc biệt này cùng mình ❤️
+      </p>
+
+      <div class="info">
+        <p>📅 8:00 AM - 20/06/2026</p>
+        <p>📍 Trường Đại học Kiến Trúc Hà Nội</p>
+        <p>👨‍💻 Vũ Hải Long</p>
+      </div>
+
+      <button class="celebrate-btn" onclick="fireworks()">
+        🎉 Chúc Mừng Tốt Nghiệp
+      </button>
+
+      <div class="footer">
+        Made with ❤️ by Software Engineer
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    // PERSONALIZED NAME
+
+    const params = new URLSearchParams(window.location.search);
+
+    const name = params.get("name");
+
+    if(name){
+      document.getElementById("guestName").innerText =
+      decodeURIComponent(name);
+    }
+
+    // MATRIX EFFECT
+
+    const canvas = document.getElementById("matrix");
+
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const letters =
+      "01<>[]{}#$%^&*ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+    const fontSize = 14;
+
+    const columns = canvas.width / fontSize;
+
+    const drops = [];
+
+    for(let i=0;i<columns;i++){
+      drops[i]=1;
+    }
+
+    function drawMatrix(){
+
+      ctx.fillStyle = "rgba(2,6,23,0.08)";
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = fontSize + "px monospace";
+
+      for(let i=0;i<drops.length;i++){
+
+        const text =
+          letters[Math.floor(Math.random()*letters.length)];
+
+        ctx.fillText(
+          text,
+          i * fontSize,
+          drops[i] * fontSize
+        );
+
+        if(
+          drops[i] * fontSize > canvas.height &&
+          Math.random() > 0.975
+        ){
+          drops[i] = 0;
+        }
+
+        drops[i]++;
+      }
+
+    }
+
+    setInterval(drawMatrix,35);
+
+    window.addEventListener("resize",()=>{
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+    });
+
+    // FIREWORKS
+
+    function fireworks(){
+
+      const colors = [
+        "#38bdf8",
+        "#f472b6",
+        "#facc15",
+        "#4ade80",
+        "#c084fc",
+        "#fb7185"
+      ];
+
+      for(let burst=0;burst<4;burst++){
+
+        setTimeout(()=>{
+
+          const centerX =
+            Math.random() * window.innerWidth;
+
+          const centerY =
+            Math.random() * window.innerHeight * 0.6;
+
+          for(let i=0;i<70;i++){
+
+            const particle =
+              document.createElement("div");
+
+            particle.classList.add("particle");
+
+            const angle =
+              (Math.PI * 2 * i) / 70;
+
+            const distance =
+              Math.random() * 180 + 60;
+
+            const x =
+              Math.cos(angle) * distance + "px";
+
+            const y =
+              Math.sin(angle) * distance + "px";
+
+            particle.style.left = centerX + "px";
+            particle.style.top = centerY + "px";
+
+            particle.style.setProperty("--x",x);
+            particle.style.setProperty("--y",y);
+
+            const color =
+              colors[
+                Math.floor(Math.random()*colors.length)
+              ];
+
+            particle.style.background = color;
+
+            particle.style.boxShadow =
+              `0 0 12px ${color}`;
+
+            document.body.appendChild(particle);
+
+            setTimeout(()=>{
+              particle.remove();
+            },1200);
+
+          }
+
+        },burst * 350);
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
